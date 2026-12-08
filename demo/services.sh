@@ -60,7 +60,7 @@ start() {
     mine 103 >/dev/null
 
     # wait for electrs to have completed startup
-    _wait_for electrs 'finished full compaction'
+    _wait_for electrs 'started auto compactions'
 
     # wait for proxy to have completed startup
     _wait_for proxy 'App is running at http://localhost:3000'
