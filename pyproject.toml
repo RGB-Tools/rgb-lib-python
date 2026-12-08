@@ -82,6 +82,7 @@ include = [
   { path = "rgb-lib/src/*.rs", format = "sdist" },
   { path = "rgb-lib/src/api/", format = "sdist" },
   { path = "rgb-lib/src/database/", format = "sdist" },
+  { path = "rgb-lib/src/no_wallet/", format = "sdist" },
   { path = "rgb-lib/src/wallet/*.rs", format = "sdist" },
 ]
 
