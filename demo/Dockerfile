@@ -15,7 +15,7 @@ USER $USER
 
 # requirement specifier for the rgb-lib package, override to test a local build
 # (e.g. ./wheels/rgb_lib-<version>-py3-none-manylinux_2_34_x86_64.whl)
-ARG RGB_LIB_SPEC="rgb-lib==0.3.0b7"
+ARG RGB_LIB_SPEC="rgb-lib==0.3.0b8"
 
 COPY --chown=$USER:$USER wheels/ ./wheels/
 
