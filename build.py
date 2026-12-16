@@ -82,6 +82,9 @@ def build_docker_image(platform):
 def build_rust_library(platform):
     """Build the Rust library for the specified target."""
     target = PLATFORMS[platform]["target"]
+    # rgb-lib enables overflow checks in its release profile, to make overflow
+    # bugs fail loudly instead of producing wrong amounts, but the uniffi crate
+    # is a separate workspace that doesn't inherit it
     run(
         [
             "cross",
@@ -89,6 +92,8 @@ def build_rust_library(platform):
             "--manifest-path",
             str(MANIFEST_PATH),
             "--release",
+            "--config",
+            "profile.release.overflow-checks=true",
             "--target",
             target,
         ],
